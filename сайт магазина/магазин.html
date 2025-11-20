@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintPro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.google.com/share?selection.family=Montserrat:ital,wght@0,100..900;1,100..900|Petit+Formal+Script|Unbounded:wght@200..900 " rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            background-color: #f7f3e8;
+        }
+        .navbar {
+            background-color: #8b3a02;
+        }
+        .navbar .nav-link, .navbar .navbar-brand {
+            color: #FFF9EB;
+            font-family: Montserrat, sans-serif;
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: rgba(255, 249, 235, 0.55);  /* Цвет при наведении */
+        }
+
+        .carousel-item img {
+            min-height: 100vh;
+            object-fit: cover;
+            /* margin-top: -50px; */
+        }
+
+        .offcanvas {
+            background-color: #FFF9EB !important; /* Бежевый фон */
+            color: #3E3E1A; 
+        }
+
+        .form-control {
+            box-sizing: border-box;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            background: #FFF9EB;
+        }
+
+        .display-4 {
+            margin-top: 350px;
+            font-family: Unbounded, sans-serif;  
+            font-size: 120px;
+            font-weight: 800;
+            line-height: 149px;
+            color: #FFF9EB;  
+        }
+
+        .lead {
+            margin-top: -50px;
+            font-family: Montserrat, sans-serif;  /* Шрифт для слогана */
+            font-size: 30px;  
+            color: #FFF9EB;  
+        }
+
+        h2 {
+            color: rgb(62, 62, 26);
+            font-family: Unbounded, sans-serif;
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 71px;
+            letter-spacing: 10%;
+        }
+
+        .fw-bold {
+            margin-top: 100px;
+            margin-bottom: 50px;
+        }
+
+        .form-control {
+            margin-top: -50px;
+        }
+
+        /* Стилизация для SVG-иконки бургера */
+        .navbar-toggler-icon {
+            width: 30px;
+            height: 30px;
+            transition: fill 0.3s ease;
+        }
+        .navbar-toggler:hover .navbar-toggler-icon {
+            fill: #007bff; /* Цвет при наведении */
+        }
+
+        /* Центрирование элементов меню в offcanvas */
+        .offcanvas-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Начинаем элементы сверху */
+            align-items: center;
+            text-align: center;
+            height: 100%; /* Чтобы меню растягивалось на всю высоту */
+            padding-top: 60px; /* Отступ сверху */
+            gap: 20px; /* Расстояние между пунктами меню */
+        }
+
+
+        /* Стили для элементов меню */
+        .offcanvas-nav-item {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+
+        /* Изменение цвета при наведении на элементы меню */
+        .offcanvas-nav-item:hover {
+            color: #007bff;
+        }
+
+
+        /* Перемещаем крестик в правый верхний угол */
+        .offcanvas-header .btn-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .navbar-toggler {
+            border: none; /* Убираем стандартную границу */
+            outline: none !important; /* Убираем контур при фокусе */
+            box-shadow: none !important; /* Убираем тень */
+            background: transparent; /* Убираем фон */
+            padding: 0;
+        }
+
+        .navbar-toggler:focus, 
+        .navbar-toggler:active {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(0) saturate(100%) invert(97%) sepia(5%) saturate(326%) hue-rotate(11deg) brightness(102%) contrast(94%);
+        }
+
+        .nav-link {
+            color: #3E3E1A;
+            font-family: Montserrat;
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .offcanvas-body .nav-link:hover {
+            color: rgb(62, 62, 26, 0.55); 
+        }
+
+        .custom-card {
+            box-sizing: border-box;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            background: rgba(24, 23, 23, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .custom-card:hover {
+            transform: scale(1.05);
+        }
+
+        .custom-card img {
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            width: 100%;
+            height: auto;
+        }
+
+        .custom-card .card-body {
+            background: transparent;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .custom-card .card-title {
+            margin-top: 15px;
+            color: rgb(62, 62, 26);
+            font-family: Montserrat, sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .custom-card .card-text {
+            margin-top: 8px;
+            color: rgba(62, 62, 26, 0.75);
+            font-family: Montserrat, sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .custom-card .card-body {
+            background: #FFF9EB; /* Светлый фон для текста */
+            min-height: 100px; /* Минимальная высота, чтобы не прыгало */
+            padding: 15px;
+            text-align: center;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .btn-outline-primary {
+            border-color: rgb(128, 52, 7) !important; /* Цвет рамки */
+            color: rgb(128, 52, 7) !important; /* Цвет текста */
+        }
+
+        .btn-outline-primary:hover {
+            border-color: rgb(128, 52, 7) !important; /* Цвет рамки при наведении */
+            background-color: #8b3a02 !important; /* Цвет фона при наведении */
+            color: white !important;
+        }
+
+        .btn-outline-primary:active {
+            border-color: rgb(128, 52, 7) !important; /* Цвет рамки при нажатии */
+            background-color: #8b3a02 !important; /* Цвет фона при нажатии */
+            color: white !important; /* Цвет текста при нажатии */
+        }
+
+       
+        .btn-outline-primary-mod {
+            width: 100%;
+            border-color:rgb(128, 52, 7);
+            background-color: #8b3a02;
+            color: white;
+            font-family: Montserrat, sans-serif; 
+            font-size: 16px;
+        }
+        .btn-outline-primary-mod:hover {
+            background-color: #6b2c07;
+            border-color: #6b2c07;
+            color: white;
+        } 
+
+        .g-4 {
+            row-gap: 30px;
+        }
+    
+        .new-collection .custom-card {
+            transition: none;
+        }
+        .new-collection .custom-card:hover {
+            transform: none;
+        }
+
+        /* Стили для фильтров */
+        .form-select {
+            background-color: #f8f9fa;
+            color: #22220f;
+            font-family: Montserrat, sans-serif;
+            border: 1px solid #ccc;
+        }
+        .form-select:hover {
+            background-color: #e8ebef;
+        }
+
+        .form-select:focus {
+            border-color: #e7e4de;
+            box-shadow: none;
+        }
+
+        .btn-success {
+            background-color: #FFF9EB;
+            border-color: #8b3a02;
+            margin-top: 10px;
+            font-family: Montserrat, sans-serif;
+            color: #8b3a02;
+        }
+
+        .btn-success:hover {
+            background-color: #8b3a02;
+            color: white;
+            border-color: #8b3a02;
+        }
+
+        .btn-success:active {
+            background-color: #8b3a02 !important;
+        }
+
+        
+
+        .hero-section {
+            margin-top: 100px;
+            position: relative;
+            background: url('img/background.png') center/cover no-repeat;
+            height: 850px;
+            display: flex;
+            display: flex;
+            align-items: flex-start; /* Поднимаем контент вверх */
+            justify-content: flex-end; /* Смещение контента вправо */
+            padding-top: 100px; /* Можно настроить отступ сверху */
+            color: white;
+            justify-content: flex-end; /* Смещение контента вправо */
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Затемнение */
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: right; /* Выравнивание текста справа */
+            margin-left: auto; /* Смещаем контент вправо */
+            max-width: 60%; /* Ограничение ширины контента */
+            
+        }
+
+        .fw-bold-name {
+            font-family: Unbounded, sans-serif;  
+            font-size: 90px;
+            font-weight: 600;
+            color: #FFF9EB; 
+            margin-bottom: 60px; 
+            line-height: 100px; 
+        }
+
+        .btn-light {
+            background-color: transparent; /* Прозрачный фон */
+            color: #FFF9EB; /* Белый текст */
+            border-color: #FFF9EB; /* Белая рамка */
+            border-radius: 12px; /* Закругленные углы */
+            font-family: Montserrat, sans-serif; 
+            font-size: 18px; /* Размер шрифта */
+            padding: 16px 32px; /* Отступы внутри кнопки */
+            transition: all 0.3s ease; /* Плавный переход */
+        }
+
+        .btn-light:hover {
+            background-color: #FFF9EB; /* Фон становится белым */
+            color: black; /* Текст становится черным */
+        }
+
+        .lead-style {
+            margin-top: -50px;
+            font-family: Montserrat, sans-serif;  /* Шрифт для слогана */
+            font-size: 28px;  
+            color: #FFF9EB; 
+            text-align: right; /* Выравнивание текста справа */
+            margin-left: auto; /* Смещаем контент вправо */
+            max-width: 70%; /* Ограничение ширины контента */ 
+        }
+
+        .btn-news {
+            background-color: transparent;;
+            border-color: #8b3a02;
+            margin-top: 10px;
+            font-family: Montserrat, sans-serif;
+            color: #8b3a02;
+            font-size: 14px;
+        }
+
+        .btn-news:hover {
+            background-color: #8b3a02;
+            color: white;
+            border-color: #8b3a02;
+        }
+
+       .card-title {
+            font-family: Montserrat, sans-serif;
+            color: #672c02 !important;
+            font-size: 18px;
+        }
+
+        .card-text-news {
+            font-family: Montserrat, sans-serif;
+            color: #672c02 !important;
+            font-size: 16px;
+        }
+
+        .btn-outline-primary.active, 
+        .btn-outline-primary:active, 
+        .btn-outline-primary:focus {
+            background-color:  #8b3a02 !important; 
+            color: white !important;
+            border-color:  #8b3a02!important;
+        }
+
+         /* Убираем стандартное синее выделение */
+        .accordion-button:focus {
+            box-shadow: none; /* Убирает стандартное свечение */
+        }
+
+        /* Меняем цвет активной кнопки */
+        .accordion-button:not(.collapsed) {
+            background-color: #8b3a02; /* Светло-красный фон */
+            color: white;
+        }
+
+        /* Меняем цвет при наведении */
+        .accordion-button:hover {
+            background-color: #8b3a02;
+            color: white;
+        }
+
+        /* Делаем стрелку белой при наведении */
+        .accordion-button:hover::after {
+            filter: invert(1); /* Инвертируем цвет, делая стрелку белой */
+        }
+        
+        /* Делаем стрелку белой, когда аккордеон открыт */
+        .accordion-button:not(.collapsed)::after {
+            filter: invert(1);
+        }
+
+        .subscribe {
+            margin-top: 65px;
+        }
+
+        .btn-primary-subscribe {
+            background-color: transparent; /* Прозрачный фон */
+            color: #FFF9EB; /* Белый текст */
+            border-color: #FFF9EB; /* Белая рамка */
+            border-radius: 12px; /* Закругленные углы */
+            font-family: Montserrat, sans-serif; 
+            padding: 10px 26px; /* Отступы внутри кнопки */
+            transition: all 0.3s ease; /* Плавный переход */
+        }
+
+        .btn-primary-subscribe:hover,
+        .btn-primary:focus,
+        .btn-primary:active,
+        .btn-primary:focus-visible {
+            background-color: #FFF9EB !important; /* Фон становится белым */
+            color: black !important; /* Текст становится черным */
+            border-color: #FFF9EB !important;
+        }
+
+        h5 {
+            font-family: Montserrat, sans-serif; 
+            font-size: 20px;
+        }
+
+        .contacts {
+            margin-top: -5px;
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+        }
+
+        .btn-warning {
+            background-color: transparent; /* Прозрачный фон */
+            border: none;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            border-color: white;
+            background-color: transparent; 
+            color: white;
+            transition: transform 0.3s ease;
+            transform: scale(1.1);
+        }
+
+        .btn-warning,
+        .btn-warning:hover,
+        .btn-warning:focus,
+        .btn-warning:active,
+        .btn-warning:focus-visible {
+            background-color: transparent !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
+            outline: none !important;
+            filter: none !important;
+            transition: none !important;
+        }
+
+        .btn-warning #cart-count {
+            color: white !important;
+        }
+
+
+        .btn-warning {
+            color: white !important;
+        }
+
+        .btn-warning span,
+        .btn-warning img {
+            color: white !important;
+            fill: white !important; /* Для иконки, если SVG */
+        }
+
+        footer {
+            background-color: #8b3a02;
+        }
+
+        @media (max-width: 710px) {
+            .fw-bold {
+                font-size: 100px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .fw-bold {
+                font-size: 80px;
+            }
+
+            .lead {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .fw-bold {
+                font-size: 60px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .fw-bold {
+                font-size: 40px;
+                margin-left: -10px;
+            }
+
+            .lead {
+                font-size: 15px;
+                margin-top: -90px;
+                margin-left: -10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg py-3 fixed-top">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"  data-bs-target="#navbarMenu" aria-controls="navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto gap-4">
+                    <li class="nav-item"><a class="nav-link" href="#heroCarousel">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Магазин">Магазин</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Услуги">Услуги</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Новости">Новости</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#Доставка">Доставка</a></li>
+                </ul>
+            </div>
+    
+            <!-- Иконки поиска и корзины -->
+            <div class="d-flex align-items-center gap-3">
+                <!-- Поиск открывает offcanvas -->
+                <a href="#" data-bs-toggle="offcanvas" data-bs-target="#searchBox">
+                    <img src="img/search.svg" alt="Поиск" width="30" height="30">
+                </a>
+                <a href="cart.html" class="btn btn-warning">
+                    <img src="img/shopping-bag.svg" class="cart-img" clalt="Корзина" width="30" height="30">(<span id="cart-count">0</span>)
+                </a>
+                <!-- <a href="cart.html" class="btn btn-warning">
+                    🛒 Корзина (<span id="cart-count">0</span>)
+                </a> -->
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Offcanvas меню (при адаптиве) -->
+    <div class="offcanvas offcanvas-start w-100" tabindex="-1" id="navbarMenu" aria-labelledby="navbarMenuLabel">
+        <div class="offcanvas-header">
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home" data-bs-dismiss="offcanvas">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#store" data-bs-dismiss="offcanvas">Магазин</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#services" data-bs-dismiss="offcanvas">Услуги</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#news" data-bs-dismiss="offcanvas">Новости</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#delivery" data-bs-dismiss="offcanvas">Доставка</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Offcanvas (поиск) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="searchBox">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Поиск</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <input type="text" class="form-control" placeholder="Введите запрос...">
+        </div>
+    </div>
+    
+    
+    <!-- Слайдер -->
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="2000">
+                <img src="img/main1.png" class="d-block w-100" alt="Слайд 1">
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="img/main2.png" class="d-block w-100" alt="Слайд 2">
+            </div>
+            <div class="carousel-item" data-bs-interval="2000">
+                <img src="img/main3.png" class="d-block w-100" alt="Слайд 3">
+            </div>
+        </div>
+
+        <!-- Текст поверх слайдов -->
+        <div class="carousel-caption position-absolute start-0 ps-5 text-white text-md-start"
+            style="top: 55%; transform: translateY(-50%); max-width: 60%;">
+            <h1 class="display-4 fw-bold">PrintPro</h1>
+            <p class="lead">Воплоти свои творческие идеи в уникальные принты на футболках и худи</p>
+        </div>
+    </div>
+
+
+    <!-- Новая коллекция -->
+    <div class="container mt-5">
+        <h2 class="fw-bold mb-4">Новая коллекция</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            
+            <!-- Карточка 1 -->
+            <div class="col">
+                <div class="card custom-card" data-bs-toggle="modal" data-bs-target="#collectionModal1">
+                    <img src="img/collection1.png" class="card-img-top" alt="Snoopy Sweatshirt">
+                    <div class="card-body">
+                        <h5 class="card-title">Snoopy Sweatshirt</h5>
+                        <p class="card-text">4100 руб.</p>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Карточка 2 -->
+            <div class="col">
+                <div class="card custom-card" data-bs-toggle="modal" data-bs-target="#collectionModal2">
+                    <img src="img/collection2.png" class="card-img-top" alt="SpongeBob Hoodie">
+                    <div class="card-body">
+                        <h5 class="card-title">SpongeBob Hoodie</h5>
+                        <p class="card-text">4600 руб.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="col">
+                <div class="card custom-card" data-bs-toggle="modal" data-bs-target="#collectionModal3">
+                    <img src="img/collection3.png" class="card-img-top" alt="Peanuts Sweatshirt">
+                    <div class="card-body">
+                        <h5 class="card-title">Peanuts Sweatshirt</h5>
+                        <p class="card-text">4100 руб.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Карточка 4 -->
+            <div class="col">
+                <div class="card custom-card" data-bs-toggle="modal" data-bs-target="#collectionModal4">
+                    <img src="img/collection4.png" class="card-img-top" alt="SpongeBob T-Shirt">
+                    <div class="card-body">
+                        <h5 class="card-title">SpongeBob T-Shirt</h5>
+                        <p class="card-text">2600 руб.</p>
+                    </div>
+                </div>
+            </div>
+    
+            
+        </div>
+    </div>
+
+    <!-- Модальное окно для первой карточки -->
+<!-- <div class="modal fade" id="collectionModal1" tabindex="-1" aria-labelledby="collectionModal1Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="collectionModal1Label">Snoopy Sweatshirt</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body d-flex align-items-center" style="max-height: 500px; overflow-y: auto;">
+          <div id="snoopyCarousel" class="carousel slide" data-bs-ride="carousel" style="width: 40%; margin-right: 20px;">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="img/collection1.png" class="d-block w-100" alt="Snoopy Sweatshirt 1" style="object-fit: contain; max-height: 300px; margin-top: 20px;">
+              </div>
+              <div class="carousel-item">
+                <img src="img/collection2.png" class="d-block w-100" alt="Snoopy Sweatshirt 2" style="object-fit: contain; max-height: 300px; margin-top: 20px;">
+              </div>
+              <div class="carousel-item">
+                <img src="img/collection3.png" class="d-block w-100" alt="Snoopy Sweatshirt 3" style="object-fit: contain; max-height: 300px; margin-top: 20px;">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#snoopyCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#snoopyCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+          
+          <div style="width: 60%; ">
+            <p>Описание товара: стильный свитшот с изображением Снупи.</p>
+            <p>Цена: 1999 руб.</p>
+            <div class="mb-3">
+              <label class="form-label">Размер:</label>
+              <div class="btn-group" role="group">
+                <input type="radio" class="btn-check" name="size" id="sizeS" autocomplete="off">
+                <label class="btn btn-outline-primary rounded-pill" for="sizeS">S</label>
+  
+                <input type="radio" class="btn-check" name="size" id="sizeM" autocomplete="off">
+                <label class="btn btn-outline-primary rounded-pill" for="sizeM">M</label>
+  
+                <input type="radio" class="btn-check" name="size" id="sizeL" autocomplete="off">
+                <label class="btn btn-outline-primary rounded-pill" for="sizeL">L</label>
+              </div>
+            </div>
+            <button class="btn btn-primary">Добавить в корзину</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+
+
+      <div class="modal fade" id="collectionModal1" tabindex="-1" aria-labelledby="collectionModal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="collectionModal1Label">Snoopy Sweatshirt</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex" style="max-height: 700px; overflow-y: auto;">
+                    <!-- Левая часть - Изображение -->
+                    <div class="col-7" style="max-width: 55%; padding-right: 15px;">
+                        <img src="img/item1.png" class="img-fluid mb-3" alt="Snoopy Sweatshirt" style="object-fit: contain; max-height: 600px;">
+                    </div>
+
+                    <!-- Правая часть - Информация о товаре -->
+                    <div class="col-5" style="max-width: 50%;">
+                        <div class="product-details">
+                            <p class="mb-3 small"  style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Описание товара: </strong>свитшот с изображением знаменитого Снупи — любимого персонажа из комикса Peanuts. Мягкий, комфортный и стильный, этот свитшот станет отличным дополнением вашего повседневного гардероба.</p>
+                            <p class="mb-3" style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Цена: </strong>4200 руб.</p>
+                            <div class="mb-3">
+                                <p class="mb-2" style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Размер:</strong></p>
+                                <!-- <div class="btn-group w-100" role="group" aria-label="Выбор размера">
+                                    <button type="button" class="btn btn-outline-primary">S</button>
+                                    <button type="button" class="btn btn-outline-primary">M</button>
+                                    <button type="button" class="btn btn-outline-primary">L</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-primary-mod">Добавить в корзину</button> -->
+
+                                <!-- Группа кнопок выбора размера -->
+                                <div class="btn-group mb-2 size-selector" role="group" aria-label="Выбор размера">
+                                    <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                                    <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                                    <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-primary-mod add-to-cart" 
+                            data-id="1" 
+                            data-name="Snoopy Sweatshirt Red" 
+                            data-price="4100">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Модальное окно для второй карточки -->
+    <div class="modal fade" id="collectionModal2" tabindex="-1" aria-labelledby="collectionModal2Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="collectionModal2Label">SpongeBob Hoodie</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex" style="max-height: 700px; overflow-y: auto;">
+                    <!-- Левая часть - Изображение -->
+                    <div class="col-7" style="max-width: 55%; padding-right: 15px;">
+                        <img src="img/item2.png" class="img-fluid mb-3" alt="SpongeBob Hoodie" style="object-fit: contain; max-height: 600px;">
+                    </div>
+
+                    <!-- Правая часть - Информация о товаре -->
+                    <div class="col-5" style="max-width: 50%;">
+                        <div class="product-details">
+                            <p class="mb-3 small"  style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Описание товара: </strong>яркая толстовка, которая станет идеальным дополнением для поклонников любимого мультфильма. С изображением веселого Губки Боба, эта толстовка не только согреет вас в прохладные дни, но и поднимет настроение.</p>
+                            <p class="mb-3" style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Цена: </strong>4600 руб.</p>
+                            <div class="mb-3">
+                                <p class="mb-2" style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Размер:</strong></p>
+                                <div class="btn-group mb-2 size-selector" role="group" aria-label="Выбор размера">
+                                    <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                                    <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                                    <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-primary-mod add-to-cart" 
+                            data-id="2" 
+                            data-name="SpongeBob Hoodie Black" 
+                            data-price="4600">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Модальное окно для третьей карточки -->
+<!-- <div class="modal fade" id="collectionModal3" tabindex="-1" aria-labelledby="collectionModal3Label" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="collectionModal3Label">Peanuts Sweatshirt</h5> 
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <img src="img/collection3.png" class="img-fluid mb-3" alt="Peanuts Sweatshirt"> 
+                <p>Описание товара: стильный свитшот с изображением Снупи.</p> 
+            </div>
+        </div>
+    </div>
+</div> -->
+
+    <div class="modal fade" id="collectionModal3" tabindex="-1" aria-labelledby="collectionModal3Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="collectionModal3Label">Peanuts Sweatshirt</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex" style="max-height: 700px; overflow-y: auto;">
+                    <!-- Левая часть - Изображение -->
+                    <div class="col-7" style="max-width: 55%; padding-right: 15px;">
+                        <img src="img/item3.png" class="img-fluid mb-3" alt="Peanuts Sweatshirt" style="object-fit: contain; max-height: 600px;">
+                    </div>
+
+                    <!-- Правая часть - Информация о товаре -->
+                    <div class="col-5" style="max-width: 50%;">
+                        <div class="product-details">
+                            <p class="mb-3 small"  style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Описание товара: </strong>стильный свитшот, изготовленный из мягкого и приятного на ощупь материала, с изображением любимых персонажей комиксов Peanuts, который добавит яркости и уюта в ваш повседневный гардероб.</p>
+                            <p class="mb-3" style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Цена: </strong>4100 руб.</p>
+                            <div class="mb-3">
+                                <p class="mb-2" style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Размер:</strong></p>
+                                <div class="btn-group mb-2 size-selector" role="group" aria-label="Выбор размера">
+                                    <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                                    <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                                    <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-primary-mod add-to-cart" 
+                            data-id="3" 
+                            data-name="Peanuts Sweatshirt Dark Gray" 
+                            data-price="4100">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для четвертой карточки -->
+    <div class="modal fade" id="collectionModal4" tabindex="-1" aria-labelledby="collectionModal4Label" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="collectionModal4Label">SpongeBob T-Shirt</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body d-flex" style="max-height: 700px; overflow-y: auto;">
+                    <!-- Левая часть - Изображение -->
+                    <div class="col-7" style="max-width: 55%; padding-right: 15px;">
+                        <img src="img/item4.png" class="img-fluid mb-3" alt="SpongeBob T-Shirt" style="object-fit: contain; max-height: 600px;">
+                    </div>
+
+                    <!-- Правая часть - Информация о товаре -->
+                    <div class="col-5" style="max-width: 50%;">
+                        <div class="product-details">
+                            <p class="mb-3 small"  style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Описание товара: </strong>стильная и комфортная футболка с изображением всеми любимого Губки Боба. Мягкий материал, удобный крой и яркий дизайн делают его идеальным выбором для поклонников мультфильма.</p>
+                            <p class="mb-3" style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Цена: </strong>2600 руб.</p>
+                            <div class="mb-3">
+                                <p class="mb-2" style="font-family: Montserrat, sans-serif; font-size: 16px;"><strong>Размер:</strong></p>
+                                <div class="btn-group mb-2 size-selector" role="group" aria-label="Выбор размера">
+                                    <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                                    <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                                    <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-primary-mod add-to-cart" 
+                            data-id="4" 
+                            data-name="SpongeBob T-Shirt Gray" 
+                            data-price="2600">Добавить в корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4 new-collection">
+        <h2 class="fw-bold mb-4" id="Магазин">Каталог моделей</h2>
+        
+        <!-- Фильтры -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <select id="filterModel" class="form-select">
+                    <option value="all">Все модели</option>
+                    <option value="tshirt">Футболка</option>
+                    <option value="hoodie">Худи</option>
+                    <option value="sweatshirt">Свитшот</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <select id="filterPrint" class="form-select">
+                    <option value="all">Все принты</option>
+                    <option value="peanuts">Peanuts</option>
+                    <option value="spongebob">SpongeBob</option>
+                    <option value="picasso">Pablo Picasso</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Карточки товаров -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" id="productList">
+            <div class="col product" data-model="tshirt" data-print="peanuts">
+                <div class="card custom-card">
+                    <img src="img/it1.png" class="card-img-top" alt="Peanuts T-Shirt">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Peanuts T-Shirt</h5>
+                        <p class="card-text">2600 руб.</p>
+
+                        <!-- Группа кнопок выбора размера -->
+                        <div class="btn-group mb-2 size-selector" role="group">
+                            <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                        </div>
+
+                        <button class="btn btn-success w-100 add-to-cart" 
+                        data-id="5" 
+                        data-name="Peanuts T-Shirt White&Blue" 
+                        data-price="2600">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col product" data-model="hoodie" data-print="spongebob">
+                <div class="card custom-card">
+                    <img src="img/it2.png" class="card-img-top" alt="SpongeBob Hoodie">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">SpongeBob Hoodie</h5>
+                        <p class="card-text">4600 руб.</p>
+                        <!-- Группа кнопок выбора размера -->
+                        <div class="btn-group mb-2 size-selector" role="group">
+                            <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                        </div>
+                        <button class="btn btn-success w-100 add-to-cart" 
+                        data-id="6" 
+                        data-name="SpongeBob Hoodie Blue" 
+                        data-price="4600">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col product" data-model="sweatshirt" data-print="peanuts">
+                <div class="card custom-card">
+                    <img src="img/it3.png" class="card-img-top" alt="Peanuts Sweatshirt">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Peanuts Sweatshirt</h5>
+                        <p class="card-text">4100 руб.</p>
+                        <!-- Группа кнопок выбора размера -->
+                        <div class="btn-group mb-2 size-selector" role="group">
+                            <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                        </div>
+                        <button class="btn btn-success w-100 add-to-cart" 
+                        data-id="7" 
+                        data-name="Peanuts Sweatshirt Yellow" 
+                        data-price="4100">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col product" data-model="tshirt" data-print="spongebob">
+                <div class="card custom-card">
+                    <img src="img/it4.png" class="card-img-top" alt="SpongeBob T-Shirt">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">SpongeBob T-Shirt</h5>
+                        <p class="card-text">2600 руб.</p>
+                        <!-- Группа кнопок выбора размера -->
+                        <div class="btn-group mb-2 size-selector" role="group">
+                            <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                        </div>
+                        <button class="btn btn-success w-100 add-to-cart" 
+                        data-id="8" 
+                        data-name="SpongeBob T-Shirt Black" 
+                        data-price="2600">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Добавленные карточки -->
+            <div class="col product" data-model="tshirt" data-print="picasso">
+                <div class="card custom-card">
+                    <img src="img/it5.png" class="card-img-top" alt="Pablo Picasso T-Shirt">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Pablo Picasso T-Shirtt</h5>
+                        <p class="card-text">2600 руб.</p>
+                        <!-- Группа кнопок выбора размера -->
+                        <div class="btn-group mb-2 size-selector" role="group">
+                            <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                        </div>
+                        <button class="btn btn-success w-100 add-to-cart" 
+                        data-id="9" 
+                        data-name="Pablo Picasso T-Shirtt White" 
+                        data-price="2600">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col product" data-model="hoodie" data-print="spongebob">
+                <div class="card custom-card">
+                    <img src="img/it6.png" class="card-img-top" alt="SpongeBob Hoodie">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">SpongeBob Hoodie</h5>
+                        <p class="card-text">4600 руб.</p>
+                        <!-- Группа кнопок выбора размера -->
+                        <div class="btn-group mb-2 size-selector" role="group">
+                            <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                        </div>
+                        <button class="btn btn-success w-100 add-to-cart" 
+                        data-id="10" 
+                        data-name="SpongeBob Hoodie Gray" 
+                        data-price="4600">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col product" data-model="tshirt" data-print="picasso">
+                <div class="card custom-card">
+                    <img src="img/it7.png" class="card-img-top" alt="Pablo Picasso T-Shirt">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Pablo Picasso T-Shirt</h5>
+                        <p class="card-text">2600 руб.</p>
+                        <!-- Группа кнопок выбора размера -->
+                        <div class="btn-group mb-2 size-selector" role="group">
+                            <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                        </div>
+                        <button class="btn btn-success w-100 add-to-cart" 
+                        data-id="11" 
+                        data-name="Pablo Picasso T-Shirt Black" 
+                        data-price="2600">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col product" data-model="sweatshirt" data-print="peanuts">
+                <div class="card custom-card">
+                    <img src="img/it8.png" class="card-img-top" alt="Peanuts Sweatshirt">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Peanuts Sweatshirt</h5>
+                        <p class="card-text">4100 руб.</p>
+                        <!-- Группа кнопок выбора размера -->
+                        <div class="btn-group mb-2 size-selector" role="group">
+                            <button class="btn btn-outline-primary size-btn" data-size="S">S</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="M">M</button>
+                            <button class="btn btn-outline-primary size-btn" data-size="L">L</button>
+                        </div>
+                        <button class="btn btn-success w-100 add-to-cart" 
+                        data-id="12" 
+                        data-name="Peanuts Sweatshirt Gray" 
+                        data-price="4100">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section" id="Услуги">
+        <div class="container mt-5">
+            <div class="hero-overlay rounded"></div>
+            <div class="hero-content">
+                <h1 class="fw-bold-name">Создай свой стиль</h1>
+                <p class="lead-style">Выбери футболку или худи, добавь уникальный принт и подчеркни свою индивидуальность</p>
+                <a href="showroom.html" class="btn btn-light btn-lg">Перейти</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Блок "Новости" -->
+    <div class="container mt-5" id="Новости">
+        <h2 class="fw-bold mb-4">Новости</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+                <div class="card">
+                    <img src="img/news1.png" class="card-img-top" alt="Уличный стиль">
+                    <div class="card-body">
+                        <h5 class="card-title">Тренды уличного стиля лето 2025</h5>
+                        <p class="card-text-news">Какие образы и вещи будут популярны этим летом?</p>
+                        <a href="news1.html" class="btn btn-news">Читать</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <img src="img/news2.png" class="card-img-top" alt="Принты">
+                    <div class="card-body">
+                        <h5 class="card-title">Цветовые комбинации для принтов</h5>
+                        <p class="card-text-news">Как правильно сочетать принт с цветом одежды? </p>
+                        <a href="news2.html" class="btn btn-news">Читать</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card">
+                    <img src="img/news3.png" class="card-img-top" alt="Футболки">
+                    <div class="card-body">
+                        <h5 class="card-title">Кепки: Новый акцент в вашем образе!</h5>
+                        <p class="card-text-news">Какую кепку выбрать для повседневного стиля?</p>
+                        <a href="news3.html" class="btn btn-news">Читать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Блок "Доставка" -->
+    <div class="container mt-5" id="Доставка">
+        <h2 class="fw-bold mb-4">Доставка</h2>
+        <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#question1">
+                        Какие способы доставки доступны?
+                    </button>
+                </h2>
+                <div id="question1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Мы предлагаем несколько вариантов доставки, чтобы вы могли выбрать наиболее удобный для вас способ получения заказа:<br>
+
+                        - Курьерская доставка — курьер привезёт ваш заказ прямо до двери.<br>
+                        - Самовывоз — вы можете забрать заказ самостоятельно в одном из наших пунктов выдачи.<br>
+                        - Почта России — отправка товаров почтой по всей стране.<br>
+
+                        Подробнее условия и стоимость доставки зависят от вашего региона и выбранного способа.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question2">
+                        Сколько времени занимает доставка?
+                    </button>
+                </h2>
+                <div id="question2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Время доставки зависит от выбранного вами способа и удалённости адреса. В среднем:<br>
+
+                        - Курьерская доставка: 1–3 рабочих дня в пределах города.<br>
+                        - Самовывоз: 1–2 дня после оформления заказа.<br>
+                        - Почта России: от 3 до 14 дней в зависимости от региона.<br>
+
+                        Точные сроки будут указаны при оформлении заказа.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question3">
+                        Можно ли вернуть товар?
+                    </button>
+                </h2>
+                <div id="question3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Да, вы можете вернуть товар, если он вам не подошёл или оказался бракованным. Мы принимаем возвраты в течение 14 дней с момента получения заказа. Товар должен быть новым, неиспользованным и иметь оригинальную упаковку.<br>
+
+                        Для возврата товара вам нужно:<br>
+                        1. Связаться с нашей службой поддержки.<br>
+                        2. Заполнить заявление на возврат.<br>
+                        3. Отправить товар обратно<br>
+                        4. После проверки товара мы вернём деньги на вашу карту или предложим обмен.<br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Футер -->
+    <footer class="text-white mt-5 p-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Контакты</h5>
+                    <p>Email: info@fashionstore.com</p>
+                    <p class="contacts">Телефон: +7 (900) 123-45-67</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Мы в соцсетях</h5>
+                    <a href="#" class="text-white me-2">Instagram</a>
+                    <a href="#" class="text-white me-2">Facebook</a>
+                    <a href="#" class="text-white">VK</a>
+                </div>
+
+
+                <!-- <div class="col-md-4">
+                    <h5>Меню</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#heroCarousel" class="text-white mb-2 d-block text-decoration-none">Главная</a></li>
+                        <li><a href="#Магазин" class="text-white d-block mb-2 text-decoration-none">Магазин</a></li>
+                        <li><a href="#Услуги" class="text-white d-block mb-2 text-decoration-none">Услуги</a></li>
+                        <li><a href="#Новости" class="text-white d-block mb-2 text-decoration-none">Новости</a></li>
+                    </ul>
+                </div> -->
+
+                <div class="col-md-4">
+                    <h5>Подписка на новости</h5>
+                    <form class="subscribe">
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Введите email">
+                        </div>
+                        <button type="submit" class="btn btn-primary-subscribe">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script>
+        function toggleSearch() {
+            let searchBox = document.querySelector('.search-box');
+            searchBox.style.display = searchBox.style.display === 'block' ? 'none' : 'block';
+        }
+
+
+        // Функция для фильтрации карточек
+         function filterProducts() {
+           const modelFilter = document.getElementById('filterModel').value; // Получаем выбранную модель
+           const printFilter = document.getElementById('filterPrint').value; // Получаем выбранный принт
+        
+           // Получаем все карточки товаров
+           const products = document.querySelectorAll('.product');
+        
+           products.forEach(product => {
+             const productModel = product.getAttribute('data-model'); // Модель товара
+             const productPrint = product.getAttribute('data-print'); // Принт товара
+
+             // Проверяем, соответствуют ли фильтры выбранной модели и принту
+             if ((modelFilter === 'all' || productModel === modelFilter) &&
+                 (printFilter === 'all' || productPrint === printFilter)) {
+               product.style.display = 'block'; // Показываем карточку, если она соответствует фильтрам
+             } else {
+               product.style.display = 'none'; // Скрываем карточку, если она не соответствует фильтрам
+             }
+           });
+        }
+
+        // Добавляем слушатели на изменение фильтров
+        document.getElementById('filterModel').addEventListener('change', filterProducts);
+        document.getElementById('filterPrint').addEventListener('change', filterProducts);
+
+        // Вызываем функцию для первичной загрузки страницы
+        filterProducts();
+
+
+        const sizeButtons = document.querySelectorAll(".size-btn");
+
+        sizeButtons.forEach(button => {
+            button.addEventListener("click", function () {
+                // Удаляем класс 'active' у всех кнопок
+                sizeButtons.forEach(btn => btn.classList.remove("active"));
+                
+                // Добавляем 'active' только на нажатую кнопку
+                this.classList.add("active");
+            });
+        });
+    
+        
+
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+        updateCartCount();
+
+        // Обработчик выбора размера
+        document.querySelectorAll(".size-selector").forEach(sizeGroup => {
+            sizeGroup.addEventListener("click", function (event) {
+                if (event.target.classList.contains("size-btn")) {
+                    sizeGroup.querySelectorAll(".size-btn").forEach(btn => btn.classList.remove("active"));
+                    event.target.classList.add("active");
+                    sizeGroup.setAttribute("data-selected-size", event.target.getAttribute("data-size"));
+                }
+            });
+        });
+
+        // Обработчик кнопки "Добавить в корзину"
+        document.querySelectorAll(".add-to-cart").forEach(button => {
+            button.addEventListener("click", function () {
+                let id = this.dataset.id;
+                let name = this.dataset.name;
+                let price = this.dataset.price;
+                let sizeGroup = this.parentElement.querySelector(".size-selector");
+
+                if (!sizeGroup || !sizeGroup.hasAttribute("data-selected-size")) {
+                    alert("❌ Пожалуйста, выберите размер перед добавлением в корзину!");
+                    return;
+                }
+
+                let size = sizeGroup.getAttribute("data-selected-size");
+
+                let cart = JSON.parse(localStorage.getItem("cart")) || [];
+                let existingProduct = cart.find(item => item.id === id && item.size === size);
+
+                if (existingProduct) {
+                    existingProduct.quantity++;
+                } else {
+                    cart.push({ id, name, price, size, quantity: 1 });
+                }
+
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartCount();
+            });
+        });
+    });
+
+    // ✅ Функция обновления количества товаров в корзине
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    let cartCountElement = document.getElementById("cart-count");
+
+    if (cartCountElement) {
+        cartCountElement.textContent = count;
+    }
+}
+
+
+    </script>
+</body>
+
+
+</html>

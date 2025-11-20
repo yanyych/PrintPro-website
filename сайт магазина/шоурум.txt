@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создай свой принт</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --brick-color: #8B3E11;
+            --card-bg: #D3C3A9;
+        }
+        
+        body {
+            background-color: var(--brick-color);
+            color: white;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .main-container {
+            background-color: var(--brick-color);
+            padding: 2rem 0;
+            min-height: 100vh;
+        }
+        
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        
+        .main-card {
+            height: 500px;
+            width: 100%;
+        }
+        
+        .secondary-card {
+            height: 240px;
+            width: 100%;
+        }
+        
+        .product-card img {
+            max-width: 85%;
+            max-height: 85%;
+            transition: transform 0.3s ease;
+            object-fit: contain;
+        }
+        
+        .product-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .color-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            margin-right: 10px;
+            border: 2px solid #fff;
+        }
+        
+        .color-swatch.active {
+            border: 2px solid #000;
+            transform: scale(1.1);
+        }
+        
+        .upload-area {
+            border: 2px dashed #ffffff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .requirements {
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 10%;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+            height: 40px;
+            width: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .main-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+        
+        .preview-container {
+            position: relative;
+        }
+        
+        .print-preview {
+            position: absolute;
+            max-width: 40%;
+            max-height: 40%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            pointer-events: none;
+        }
+        
+        .upload-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .admin-controls {
+            background-color: rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .control-label {
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .info-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="container">
+            <h1 class="main-title">Создай свой принт</h1>
+            
+            <div class="row">
+                <!-- Левая колонка с основной карточкой -->
+                <div class="col-md-8 mb-4">
+                    <div id="mainCardContainer">
+                        <div id="mainProductCarousel" class="carousel slide" data-bs-ride="false">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <div class="product-card main-card" id="mainCardFront">
+                                        <img src="img/it1.png" alt="Футболка спереди" id="mainProductImageFront">
+                                        <img src="img/it2.png" alt="Принт" class="print-preview" id="printPreviewFront" style="display: none;">
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="product-card main-card" id="mainCardBack">
+                                        <img src="img/it3.png" alt="Футболка сзади" id="mainProductImageBack">
+                                        <img src="img/it4.png" alt="Принт" class="print-preview" id="printPreviewBack" style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#mainProductCarousel" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Предыдущий</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#mainProductCarousel" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Следующий</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Правая колонка с секондарной карточкой -->
+                <div class="col-md-4 mb-4">
+                    <div class="product-card secondary-card" id="secondaryCard" onclick="swapCards()">
+                        <img src="img/it4.png" alt="Худи" id="secondaryProductImage">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Информационная секция под карточками -->
+            <div class="info-section">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="customization-panel">
+                            <!-- Информация о продукте -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h3 id="productTitle">Футболка</h3>
+                                    <p class="price-tag">1 500 ₽</p>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                        
+                        <!-- Выбор цвета -->
+                        <h5>Выберите цвет:</h5>
+                        <div class="d-flex mb-4">
+                            <div class="color-swatch active" style="background-color: white;" data-color="white" onclick="changeColor(this)"></div>
+                            <div class="color-swatch" style="background-color: black;" data-color="black" onclick="changeColor(this)"></div>
+                        </div>
+
+                        <!-- Выбор принта -->
+                        <h5>Выберите принт:</h5>
+                        <select class="form-select mb-3" id="printSelect" onchange="changePrint()">
+                            <option value="default" selected>Без принта</option>
+                            <option value="friends">Принт "Друзья"</option>
+                            <option value="stranger">Принт "Очень странные дела"</option>
+                        </select>
+                        
+                        <!-- Отдельный раздел для загрузки файла -->
+                        <div class="upload-section">
+                            <h5>Загрузить свой принт:</h5>
+                            <div class="upload-area" onclick="document.getElementById('printUpload').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Нажмите для загрузки или перетащите файл</p>
+                                <input type="file" id="printUpload" style="display: none;" accept="image/png, image/jpeg" onchange="uploadPrint(this)">
+                            </div>
+                            
+                            <div class="requirements">
+                                <h6>Требования к изображению:</h6>
+                                <ul>
+                                    <li>Формат: PNG или JPEG</li>
+                                    <li>Максимальный размер: 5MB</li>
+                                    <li>Минимальное разрешение: 800x800px</li>
+                                    <li>Изображение должно быть авторским</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Кнопка добавления в корзину -->
+                        <button class="btn btn-light w-100 mt-4">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS и дополнительные скрипты -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        // Объект с путями ко всем изображениям
+        const IMAGES = {
+            tshirt: {
+                white: {
+                    default: {
+                        front: 'img/12.png',
+                        back: 'img/11.png'
+                    },
+                    friends: {
+                        front: 'img/2.png',
+                        back: 'img/1.png'
+                    },
+                    stranger: {
+                        front: 'img/8.png',
+                        back: 'img/7.png'
+                    }
+                },
+                black: {
+                    default: {
+                        front: 'img/10.png',
+                        back: 'img/9.png'
+                    },
+                    friends: {
+                        front: 'img/4.png',
+                        back: 'img/3.png'
+                    },
+                    stranger: {
+                        front: 'img/6.png',
+                        back: 'img/5.png'
+                    }
+                }
+            },
+            hoodie: {
+                white: {
+                    default: {
+                        front: 'img/24.png',
+                        back: 'img/23.png'
+                    },
+                    friends: {
+                        front: 'img/14.png',
+                        back: 'img/13.png'
+                    },
+                    stranger: {
+                        front: 'img/20.png',
+                        back: 'img/19.png'
+                    }
+                },
+                black: {
+                    default: {
+                        front: 'img/22.png',
+                        back: 'img/21.png'
+                    },
+                    friends: {
+                        front: 'img/16.png',
+                        back: 'img/15.png'
+                    },
+                    stranger: {
+                        front: 'img/18.png',
+                        back: 'img/17.png'
+                    }
+                }
+            }
+        };
+
+        // Текущее состояние
+        let state = {
+            mainProduct: 'tshirt',
+            secondaryProduct: 'hoodie',
+            currentColor: 'white',
+            currentPrint: 'default'
+        };
+
+        // Функция обновления изображений
+        function updateImages() {
+            // Обновляем основные изображения (front и back)
+            document.getElementById('mainProductImageFront').src = 
+                IMAGES[state.mainProduct][state.currentColor][state.currentPrint].front;
+
+            document.getElementById('mainProductImageBack').src = 
+                IMAGES[state.mainProduct][state.currentColor][state.currentPrint].back;
+
+            // Обновляем вторичную карточку (всегда показываем front view)
+            document.getElementById('secondaryProductImage').src = 
+                IMAGES[state.secondaryProduct][state.currentColor].default.front;
+        }
+
+        // Функция замены карточек
+        function swapCards() {
+            // Меняем местами продукты
+            [state.mainProduct, state.secondaryProduct] = [state.secondaryProduct, state.mainProduct];
+
+            // Обновляем заголовок и цену
+            updateProductInfo();
+
+            // Обновляем изображения
+            updateImages();
+        }
+
+        // Функция обновления информации о продукте
+        function updateProductInfo() {
+            document.getElementById('productTitle').innerText = 
+                state.mainProduct === 'tshirt' ? 'Футболка' : 'Худи';
+
+            document.querySelector('.price-tag').innerText = 
+                state.mainProduct === 'tshirt' ? '1 500 ₽' : '2 800 ₽';
+        }
+
+        // Функция изменения цвета
+        function changeColor(colorElement) {
+            // Убираем активный класс у всех цветов
+            document.querySelectorAll('.color-swatch').forEach(swatch => {
+                swatch.classList.remove('active');
+            });
+
+            // Добавляем активный класс выбранному цвету
+            colorElement.classList.add('active');
+
+            // Обновляем текущий цвет
+            state.currentColor = colorElement.dataset.color;
+
+            // Обновляем изображения
+            updateImages();
+        }
+
+        // Функция изменения принта
+        function changePrint() {
+            const printSelect = document.getElementById('printSelect');
+            state.currentPrint = printSelect.value || 'default';
+            updateImages();
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Устанавливаем начальные изображения
+            updateImages();
+        });
+    </script>
+</body>
+</html>
